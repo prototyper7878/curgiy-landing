@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes &amp; Patterns Adventure! Workbook for ages 3–5</title>
+<meta name="description" content="A screen-free, 10-page printable workbook where a friendly fox helps kids ages 3–5 spot shapes and finish patterns.">
+<style>
+:root{
+  --bg:#EAF6FF; --surface:#FFFFFF; --ink:#2B2147; --muted:#5A5378; --line:#CBE3F5;
+  --coral:#FF5A5F; --blue:#2FA8E0; --sun:#FFC93C; --leaf:#43B06A;
+  --cta:#2B2147; --cta-ink:#FFFFFF; --focus:#2B2147;
+  --radius:28px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17132B; --surface:#241E42; --ink:#F4F0FF; --muted:#B9B1DA; --line:#3A3262;
+    --coral:#FF7A7E; --blue:#5CC3F0; --sun:#FFD25E; --leaf:#5FCB86;
+    --cta:#FFC93C; --cta-ink:#2B2147; --focus:#FFC93C;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Nunito","Trebuchet MS",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+  font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cta);color:var(--cta-ink);padding:10px 16px;border-radius:12px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.5rem,7.5vw,4.75rem)}
+h2{font-size:clamp(1.8rem,4.5vw,2.75rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em}
+p{margin:0}
+.lede{font-size:1.25rem;color:var(--muted);max-width:34em}
+
+/* hero */
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
+.hero h1{margin-bottom:18px}
+.hero .lede{margin-bottom:26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.facts li{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:800;font-size:.95rem}
+
+/* pattern game: the one memorable moment */
+.game{background:var(--surface);border:3px solid var(--ink);border-radius:var(--radius);padding:26px 22px 22px;box-shadow:8px 8px 0 var(--ink)}
+.game h2{font-size:1.5rem;margin-bottom:4px}
+.game .hint{color:var(--muted);font-size:1rem;margin-bottom:18px}
+.strip{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;padding:14px 8px;background:var(--bg);border-radius:20px;min-height:104px}
+.cell{flex:0 0 auto;width:clamp(40px,11vw,60px);height:clamp(40px,11vw,60px);display:grid;place-items:center}
+.cell svg{width:100%;height:100%}
+.slot{border:3px dashed var(--muted);border-radius:16px;font-weight:900;font-size:1.8rem;color:var(--muted)}
+.slot.filled{border:3px solid var(--leaf)}
+.choices{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.choice{appearance:none;background:var(--surface);border:3px solid var(--ink);border-radius:20px;width:84px;height:84px;display:grid;place-items:center;cursor:pointer;padding:12px;transition:transform .15s}
+.choice:hover{transform:translateY(-3px)}
+.choice svg{width:100%;height:100%}
+.choice.nope{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.say{min-height:3.2em;margin-top:14px;text-align:center;font-weight:800}
+.again{display:block;margin:6px auto 0;background:none;border:0;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:4px;color:var(--ink);cursor:pointer;padding:8px 12px}
+
+/* sections */
+section{padding:56px 0}
+.head{margin-bottom:30px;max-width:32em}
+.inside{display:grid;gap:18px}
+@media(min-width:760px){.inside{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:22px}
+.item .ico{flex:0 0 52px;width:52px;height:52px}
+.item p{color:var(--muted);margin-top:6px}
+.for{display:grid;gap:18px}
+@media(min-width:760px){.for{grid-template-columns:repeat(3,1fr)}}
+.for>div{border-left:6px solid var(--blue);padding:4px 0 4px 18px}
+.for>div:nth-child(2){border-color:var(--coral)}
+.for>div:nth-child(3){border-color:var(--leaf)}
+.for p{color:var(--muted);margin-top:6px}
+
+/* buy */
+.buy{padding:56px 0 72px}
+.buy-grid{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.buy-grid{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.cover{border-radius:var(--radius);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--surface);width:100%;max-width:420px;margin:0 auto;aspect-ratio:auto}
+.card{background:var(--surface);border:3px solid var(--ink);border-radius:var(--radius);padding:28px}
+.card h2{font-size:clamp(1.5rem,3.6vw,2.1rem);margin-bottom:14px}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.price{font-size:2.6rem;font-weight:900}
+.price-row small{color:var(--muted);font-weight:700}
+.pwyw{color:var(--muted);margin-bottom:18px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ink);background:var(--cta);color:var(--cta-ink);border-radius:18px;padding:14px 26px;min-height:56px;font:inherit;font-size:1.15rem;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{flex:1 1 200px}
+.fine{color:var(--muted);font-size:.95rem;margin-top:16px}
+
+footer{padding:28px 0 44px;color:var(--muted);font-size:.95rem;border-top:2px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#buy">Skip to buy</a>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Spot the shape. Finish the pattern.</h1>
+      <p class="lede">A cheerful fox leads kids ages 3–5 through shapes and patterns, one page at a time. No screens, no pressure, just pencils and big ideas.</p>
+      <ul class="facts">
+        <li>Ages 3–5</li>
+        <li>10-page PDF</li>
+        <li>Screen-free</li>
+      </ul>
+    </div>
+
+    <div class="game" aria-labelledby="game-title">
+      <h2 id="game-title">Try a page</h2>
+      <p class="hint">What comes next? Tap the shape that fits the empty box.</p>
+      <div class="strip" id="strip" role="img" aria-label="A pattern of shapes"></div>
+      <div class="choices" id="choices" role="group" aria-label="Pick the next shape"></div>
+      <p class="say" id="say" role="status" aria-live="polite"></p>
+      <button class="again" id="again" type="button">Try another pattern</button>
+    </div>
+  </div>
+</header>
+
+<section aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="head"><h2 id="inside-h">What’s inside</h2></div>
+    <div class="inside">
+      <div class="item">
+        <svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="var(--coral)"/></svg>
+        <div><h3>Big, clear shapes</h3><p>Circles, squares, triangles and rectangles, drawn large and simple for young eyes, with a friendly fox showing the way.</p></div>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="5" width="42" height="42" rx="4" fill="var(--blue)"/></svg>
+        <div><h3>Hands-on practice</h3><p>Matching, spotting and pattern activities that build observation and early logic, at your child’s own pace.</p></div>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><polygon points="26,4 49,47 3,47" fill="var(--sun)"/></svg>
+        <div><h3>Take it anywhere</h3><p>Quiet table time, car rides, waiting rooms, or extra practice alongside preschool.</p></div>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="12" width="46" height="28" rx="4" fill="var(--leaf)"/></svg>
+        <div><h3>“This book belongs to:” cover</h3><p>A name box on the cover lets your child claim the workbook as theirs right away.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="for-h">
+  <div class="wrap">
+    <div class="head"><h2 id="for-h">Who it’s for</h2></div>
+    <div class="for">
+      <div><h3>Parents</h3><p>Calm, screen-free learning activities for ages 3–5.</p></div>
+      <div><h3>Teachers, tutors and homeschoolers</h3><p>Quick supplemental worksheets for early math and visual thinking.</p></div>
+      <div><h3>Gift-givers</h3><p>A thoughtful add-on for a toddler or preschooler’s learning bundle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy" aria-labelledby="buy-h">
+  <div class="wrap buy-grid">
+    <img class="cover" src="https://public-files.gumroad.com/531kg5165al9mnnzafd311hhh1uo" alt="Cover of the Shapes and Patterns Adventure workbook, with a fox and a This book belongs to name box" width="420" height="420">
+    <div class="card">
+      <h2 id="buy-h">Shapes &amp; Patterns Adventure! — Playful Early Learning Workbook (Ages 3–5)</h2>
+      <div class="price-row">
+        <span class="price">$2</span>
+        <small>or more, you choose</small>
+      </div>
+      <p class="pwyw">Pay what feels right at checkout. Every price gets the same workbook.</p>
+
+      <a class="btn main" style="display:flex;width:100%" href="https://prototyper1.gumroad.com/l/curgiy" target="_blank" rel="noopener noreferrer">Get the workbook on Gumroad</a>
+
+      <p class="fine">Digital download, PDF, 10 pages. For personal household or single-classroom use, so please don’t resell or share the file. All digital sales are final once downloaded.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Shapes &amp; Patterns Adventure! is a digital download. Checkout is handled securely by Gumroad.</div>
+</footer>
+
+<script>
+(function(){
+  var COL={circle:"var(--coral)",square:"var(--blue)",triangle:"var(--sun)",rectangle:"var(--leaf)"};
+  var NAME={circle:"circle",square:"square",triangle:"triangle",rectangle:"rectangle"};
+  function shape(t){
+    var f=COL[t],s="";
+    if(t==="circle")s='<circle cx="30" cy="30" r="26" fill="'+f+'"/>';
+    if(t==="square")s='<rect x="5" y="5" width="50" height="50" rx="5" fill="'+f+'"/>';
+    if(t==="triangle")s='<polygon points="30,4 57,55 3,55" fill="'+f+'"/>';
+    if(t==="rectangle")s='<rect x="2" y="14" width="56" height="32" rx="5" fill="'+f+'"/>';
+    return '<svg viewBox="0 0 60 60" aria-hidden="true">'+s+'</svg>';
+  }
+  var P=[
+    {seq:["circle","square","circle","square","circle"],ans:"square",opts:["square","triangle","circle"],rule:"It goes circle, square, circle, square."},
+    {seq:["triangle","triangle","rectangle","triangle","triangle"],ans:"rectangle",opts:["triangle","rectangle","square"],rule:"Two triangles, then a rectangle, again and again."},
+    {seq:["circle","square","triangle","circle","square"],ans:"triangle",opts:["circle","triangle","rectangle"],rule:"Circle, square, triangle, then it starts over."}
+  ];
+  var i=-1,done=false;
+  var strip=document.getElementById("strip"),box=document.getElementById("choices"),say=document.getElementById("say");
+  function load(){
+    i=(i+1)%P.length;done=false;var p=P[i];
+    strip.innerHTML=p.seq.map(function(t){return '<div class="cell">'+shape(t)+'</div>'}).join("")+'<div class="cell slot" id="slot">?</div>';
+    strip.setAttribute("aria-label","Pattern: "+p.seq.join(", ")+", then an empty box");
+    box.innerHTML="";
+    p.opts.forEach(function(t){
+      var b=document.createElement("button");b.type="button";b.className="choice";
+      b.setAttribute("aria-label",NAME[t]);b.innerHTML=shape(t);
+      b.addEventListener("click",function(){pick(t,b)});box.appendChild(b);
+    });
+    say.textContent="";
+  }
+  function pick(t,b){
+    if(done)return;var p=P[i];
+    if(t===p.ans){
+      done=true;var s=document.getElementById("slot");
+      s.className="cell slot filled";s.innerHTML=shape(t);
+      say.textContent="Yes! A "+NAME[t]+" comes next. "+p.rule;
+    }else{
+      b.classList.remove("nope");void b.offsetWidth;b.classList.add("nope");
+      say.textContent="Not quite. Look at the order again and try another shape.";
+    }
+  }
+  document.getElementById("again").addEventListener("click",load);
+  load();
+})();
+</script>
+</body>
+</html>
